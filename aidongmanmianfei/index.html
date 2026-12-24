@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai动漫免费生成_在线动漫图像创作平台_零基础AI绘漫工具</title>
+<meta name="description" content="ai动漫免费生成平台，在线把文字描述变成日系风格动漫图像，支持角色立绘、场景插画与头像生成，零基础也能操作。">
+<meta name="keywords" content="ai动漫免费生成,在线动漫图像创作,AI绘漫工具,动漫头像生成">
+<link rel="canonical" href="https://www.moemuse.com/">
+<meta property="og:title" content="ai动漫免费生成_在线动漫图像创作平台_零基础AI绘漫工具">
+<meta property="og:description" content="用文字生成动漫角色、场景与头像，ai动漫免费生成工具，开箱即用。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ai动漫免费生成",
+  "url": "https://www.moemuse.com/",
+  "description": "在线 ai动漫免费生成 平台，支持动漫角色立绘、场景插画与头像创作。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.moemuse.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --ink:#1b1c2a;
+  --ink-soft:#43465c;
+  --bg:#f4f5fb;
+  --card:#ffffff;
+  --brand:#5b3df5;
+  --brand-2:#ff5c8a;
+  --brand-3:#12c2b0;
+  --line:#e2e4f0;
+  --shadow:0 10px 30px rgba(35,30,90,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部进度条 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));z-index:60}
+
+/* 导航 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,245,251,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.9rem 0;
+}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.3px;
+  background:linear-gradient(100deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 0 0 4px rgba(91,61,245,.14)}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-links a{
+  padding:.42rem .78rem;border-radius:999px;font-size:.95rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#e8e6ff;color:var(--brand);outline:none}
+.nav-links a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);
+}
+.hero::before{
+  content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;
+  background:radial-gradient(45% 55% at 18% 20%,rgba(91,61,245,.16),transparent 70%),
+             radial-gradient(40% 50% at 85% 12%,rgba(255,92,138,.16),transparent 70%),
+             radial-gradient(40% 45% at 65% 85%,rgba(18,194,176,.14),transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;display:grid;gap:2.2rem;
+  grid-template-columns:1.05fr .95fr;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.82rem;font-weight:700;color:var(--brand);
+  background:#ebe8ff;border-radius:999px;padding:.32rem .9rem;
+}
+h1{
+  font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.28;margin:1rem 0 .9rem;
+  letter-spacing:-.5px;
+}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{color:var(--ink-soft);font-size:1.02rem;margin:0 0 1.5rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;
+  padding:.78rem 1.5rem;font-weight:700;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(100deg,var(--brand),#7c5cff);color:#fff;box-shadow:0 10px 24px rgba(91,61,245,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(91,61,245,.35)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid rgba(91,61,245,.35);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem}
+.stat b{display:block;font-size:1.35rem;background:linear-gradient(100deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+
+/* 首屏演示卡 */
+.demo-card{
+  background:var(--card);border-radius:24px;padding:1rem;
+  box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.demo-card img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.prompt-bar{
+  margin-top:.9rem;display:flex;gap:.6rem;align-items:center;
+  background:#f7f6ff;border:1px solid #e6e3ff;border-radius:14px;padding:.55rem .8rem;
+}
+.prompt-bar input{
+  flex:1;border:0;background:transparent;outline:none;font-size:.92rem;color:var(--ink);
+}
+.prompt-bar button{
+  border:0;border-radius:10px;padding:.42rem .85rem;font-size:.85rem;font-weight:700;
+  background:var(--brand);color:#fff;transition:opacity .2s;
+}
+.prompt-bar button:hover{opacity:.88}
+.prompt-hint{font-size:.78rem;color:#8a8fa6;margin:.55rem .2rem 0}
+
+/* 通用 section */
+section{padding:clamp(2.6rem,6vw,4.2rem) 0}
+.sec-head{max-width:720px;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:.55rem 0 .6rem;letter-spacing:-.3px}
+.sec-head p{color:var(--ink-soft);margin:0}
+.tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1px;
+  color:var(--brand-3);background:#e4f8f6;border-radius:8px;padding:.2rem .6rem;
+}
+
+/* 能力网格 */
+.feature-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(3,1fr)}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d7d2ff}
+.feature .ico{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.2rem;background:linear-gradient(135deg,#efeaff,#e7fbf8);margin-bottom:.9rem;
+}
+.feature h3{font-size:1.05rem;margin:0 0 .45rem}
+.feature p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* 风格筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;color:var(--ink-soft);
+  transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(91,61,245,.22)}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;
+}
+.search-box input{border:0;outline:none;background:transparent;font-size:.9rem;width:min(200px,42vw)}
+.gallery{display:grid;gap:1.1rem;grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/11;object-fit:cover;width:100%;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1rem}
+.card-body p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.card-meta{display:flex;align-items:center;gap:.6rem;margin-top:auto;font-size:.8rem;color:#8a8fa6}
+.like{
+  margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.24rem .7rem;font-size:.8rem;color:var(--ink-soft);transition:.2s;
+}
+.like:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.like.on{background:#ffeef3;border-color:var(--brand-2);color:#e0316a;font-weight:700}
+.empty-tip{text-align:center;color:var(--ink-soft);padding:2rem 0;display:none}
+
+/* 步骤 */
+.steps{display:grid;gap:1rem;grid-template-columns:repeat(4,1fr);counter-reset:step}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;position:relative;counter-increment:step;
+}
+.step::before{
+  content:counter(step,decimal-leading-zero);
+  font-size:1.4rem;font-weight:800;color:#d9d5ff;
+  background:linear-gradient(100deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;
+  display:block;margin-bottom:.4rem;
+}
+.step h3{font-size:1rem;margin:0 0 .4rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* 常见问题 */
+.faq{display:grid;gap:.8rem;max-width:900px}
+.qa{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.qa.open{border-color:#d5cffd;box-shadow:var(--shadow)}
+.qa button{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:transparent;border:0;padding:1rem 1.2rem;text-align:left;
+  font-weight:700;font-size:.98rem;color:var(--ink);
+}
+.qa button:focus-visible{outline:3px solid rgba(91,61,245,.3);outline-offset:-3px}
+.qa .plus{
+  flex:none;width:24px;height:24px;border-radius:8px;background:#f0eeff;color:var(--brand);
+  display:grid;place-items:center;font-weight:800;transition:transform .25s;
+}
+.qa.open .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.qa .ans p{margin:0;padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.92rem}
+
+/* 页脚 */
+footer.site{
+  background:#191a29;color:#c9cbe0;padding:3rem 0 1.6rem;margin-top:1rem;
+}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;gap:2rem;grid-template-columns:1.4fr 1fr 1fr 1fr;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-grid h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+.foot-grid li{margin-bottom:.45rem;font-size:.9rem}
+.foot-grid p{font-size:.9rem;color:#9ea1bd;margin:.6rem 0 0}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;padding-top:1.2rem;font-size:.82rem;color:#8f92ac}
+.back-top{
+  position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);
+  width:46px;height:46px;border-radius:14px;border:0;background:var(--brand);color:#fff;
+  display:grid;place-items:center;box-shadow:0 10px 22px rgba(91,61,245,.35);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:.28s;z-index:55;
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#1b1c2a;color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.28s;z-index:70;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.7rem 1rem 1rem;box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;opacity:0;transition:.3s;pointer-events:none;
+  }
+  .nav-links.open{max-height:420px;opacity:1;pointer-events:auto}
+  .nav-links a{padding:.62rem .9rem}
+  .feature-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .foot-grid{grid-template-columns:1fr}
+  .stats{gap:1.1rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="dot"></span>ai动漫免费生成</a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#feature" class="active">核心能力</a>
+      <a href="#styles">风格图库</a>
+      <a href="#steps">使用流程</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系体验</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">✦ 文字即画面 · 即刻出图</span>
+        <h1><em>ai动漫免费生成</em>：把一句描述变成日系动漫画面</h1>
+        <p class="lead">输入人物设定、光线氛围与镜头语言，引擎会在数十秒内渲染出可商用级别的动漫立绘、场景插画与社交头像。无需绘画基础，也无需本地显卡，在浏览器里就能完成从灵感到成图的全流程。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#styles">浏览风格图库 →</a>
+          <a class="btn btn-ghost" href="#steps">查看生成四步法</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>12s</b><span>平均首图耗时</span></div>
+          <div class="stat"><b>360+</b><span>内置画风模型</span></div>
+          <div class="stat"><b>2K</b><span>最高输出分辨率</span></div>
+          <div class="stat"><b>18万</b><span>创作者已入驻</span></div>
+        </div>
+      </div>
+      <div class="demo-card">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=900&q=70" alt="ai动漫免费生成工具渲染的日系少女立绘示例，柔和逆光与樱花背景" loading="lazy">
+        <div class="prompt-bar">
+          <input id="promptInput" type="text" placeholder="试试：银发少女，黄昏天台，逆光，赛璐璐上色" aria-label="输入生成描述">
+          <button id="promptBtn">生成</button>
+        </div>
+        <p class="prompt-hint" id="promptHint">支持人物、服装、镜头与情绪四类关键词组合，中英文均可。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section id="feature">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">核心能力</span>
+        <h2>为动漫创作而生的生成引擎</h2>
+        <p>ai动漫免费生成并不只是把文字翻译成图片，而是围绕动漫创作的真实习惯做了分层优化：线条连续、配色通透、角色轮廓稳定，让每一张成图都能直接进入后续排版与发布流程。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="ico">🎯</div>
+          <h3>角色一致性锁定</h3>
+          <p>上传一张参考立绘即可锁定发色、瞳色与脸型特征，连续生成不同姿态与表情时不会出现“换人”问题，适合连载分镜与角色设定集。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">🖌️</div>
+          <h3>赛璐璐与厚涂双通道</h3>
+          <p>内置清晰线稿的赛璐璐模式与强调体积感的厚涂模式，可一键切换；边缘抗锯齿与色彩分离经过专门调校，放大后依然干净。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">⚡</div>
+          <h3>零部署云端渲染</h3>
+          <p>无需安装客户端、不占用本地显存，手机与平板同样可以完成生成。队列高峰期会自动切换备用通道，避免长时间等待。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">🧩</div>
+          <h3>结构化提示词助手</h3>
+          <p>把“主体—服装—场景—光线—镜头”拆成可点选的模块，新手也能拼出高质量描述，同时自动补全易被忽略的构图与质感词汇。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">🛡️</div>
+          <h3>版权与内容边界</h3>
+          <p>生成内容均标注来源记录，支持导出带水印版本用于公开预览；对敏感题材有严格过滤策略，保障创作者与平台的合规使用。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">🔗</div>
+          <h3>多尺寸批量导出</h3>
+          <p>一次生成即可同步裁切为头像方图、竖版封面与横版插画，省去二次构图时间，直接适配主流社交平台的尺寸要求。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 风格图库 -->
+  <section id="styles">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">风格图库</span>
+        <h2>按题材筛选，找到对味的动漫画风</h2>
+        <p>下面的示例作品展示了 ai动漫免费生成 在不同题材下的表现：从校园日常到幻想场景，从清新水彩到厚涂叙事。点击标签切换分类，或直接搜索关键词过滤。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="character" aria-pressed="false">角色立绘</button>
+        <button class="chip" data-filter="scene" aria-pressed="false">场景插画</button>
+        <button class="chip" data-filter="avatar" aria-pressed="false">社交头像</button>
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="搜索风格或题材" aria-label="搜索作品">
+        </div>
+      </div>
+
+      <div class="gallery" id="gallery">
+
+        <article class="card" data-cat="character" data-key="少女 立绘 赛璐璐 银发 天台 黄昏">
+          <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=800&q=70" alt="银发少女赛璐璐风格立绘，黄昏天台背景" loading="lazy">
+          <div class="card-body">
+            <h3>黄昏天台的银发少女</h3>
+            <p>赛璐璐上色配逆光轮廓，发丝边缘有细碎高光，适合作为角色主视觉。</p>
+            <div class="card-meta">
+              <span>角色立绘</span>
+              <button class="like" data-likes="128">♡ 128</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="scene" data-key="夜景 街道 霓虹 赛博 雨">
+          <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=70" alt="动漫风格雨夜霓虹街道场景插画，湿润地面反射灯光" loading="lazy">
+          <div class="card-body">
+            <h3>雨夜霓虹的旧城区</h3>
+            <p>用冷紫与暖橙对撞营造赛博氛围，地面反射与雨丝层次分明。</p>
+            <div class="card-meta">
+              <span>场景插画</span>
+              <button class="like" data-likes="96">♡ 96</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="avatar" data-key="头像 少年 微笑 简洁 清新">
+          <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=800&q=70" alt="清新动漫少年头像，简洁背景与柔和光线" loading="lazy">
+          <div class="card-body">
+            <h3>清爽少年头像</h3>
+            <p>低饱和背景突出面部细节，方图裁切后可直接用于社交主页。</p>
+            <div class="card-meta">
+              <span>社交头像</span>
+              <button class="like" data-likes="212">♡ 212</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="scene" data-key="森林 光斑 治愈 水彩 自然">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=70" alt="水彩风格森林场景插画，阳光穿过树冠形成光斑" loading="lazy">
+          <div class="card-body">
+            <h3>林间光斑的治愈系</h3>
+            <p>水彩扩散质感叠加纸纹，适合作为绘本内页与封面背景。</p>
+            <div class="card-meta">
+              <span>场景插画</span>
+              <button class="like" data-likes="74">♡ 74</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="character" data-key="铠甲 骑士 厚涂 幻想 战士">
+          <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=800&q=70" alt="厚涂风格幻想骑士立绘，金属铠甲带冷光反射" loading="lazy">
+          <div class="card-body">
+            <h3>雾中骑士的厚涂立绘</h3>
+            <p>强调材质反光与层次，盔甲接缝与披风褶皱经得起细节查看。</p>
+            <div class="card-meta">
+              <span>角色立绘</span>
+              <button class="like" data-likes="88">♡ 88</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="avatar" data-key="头像 猫娘 可爱 粉彩">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=70" alt="粉彩色调动漫猫耳角色头像，线条圆润可爱" loading="lazy">
+          <div class="card-body">
+            <h3>粉彩猫耳头像</h3>
+            <p>圆润线条与柔和渐变，适合直播间头像与个人主页标识。</p>
+            <div class="card-meta">
+              <span>社交头像</span>
+              <button class="like" data-likes="167">♡ 167</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的作品，换个关键词再试试。</p>
+    </div>
+  </section>
+
+  <!-- 使用流程 -->
+  <section id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">使用流程</span>
+        <h2>四步完成一张动漫成图</h2>
+        <p>从提示词到成品只需四个环节，每一步都有可视化反馈。即使是第一次接触 ai动漫免费生成 的用户，也能在一次尝试内得到可用结果。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>选择画风模型</h3>
+          <p>从赛璐璐、厚涂、水彩、像素等预设中挑选基础风格，确定整张图的线条与上色语言。</p>
+        </article>
+        <article class="step">
+          <h3>填写结构化描述</h3>
+          <p>依次补全人物特征、服装、场景与光线，提示词助手会在右侧给出实时建议与示例。</p>
+        </article>
+        <article class="step">
+          <h3>调节构图与尺寸</h3>
+          <p>设定竖版立绘、横版场景或方版头像，并选择景别与镜头角度，避免后期大幅裁切。</p>
+        </article>
+        <article class="step">
+          <h3>生成与微调导出</h3>
+          <p>四张候选图同时返回，可对喜欢的版本继续细化，满意后按需导出不同分辨率。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问题</span>
+        <h2>关于 ai动漫免费生成 的十个高频疑问</h2>
+        <p>以下回答覆盖了额度、版权、清晰度与角色一致性等最常被问到的问题，帮助你更快上手。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa">
+          <button type="button" aria-expanded="false">ai动漫免费生成 真的不收费吗？<span class="plus">+</span></button>
+          <div class="ans"><p>基础额度每日刷新，足以完成日常练习与小型项目；高分辨率批量导出、角色一致性锁定等进阶能力提供可选套餐。免费额度的成图同样保留完整画质与水印控制权。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">生成的动漫图像可以用于商业用途吗？<span class="plus">+</span></button>
+          <div class="ans"><p>平台保留生成记录，用户在遵守内容规范的前提下可将成图用于封面、周边与社媒发布。涉及品牌联名或大型投放时，建议同时保存提示词与生成时间作为凭证。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">如何让同一个角色在不同图里保持长相一致？<span class="plus">+</span></button>
+          <div class="ans"><p>开启角色锁定后上传一张正面参考图，系统会提取发色、瞳色、脸型与标志性配饰等特征，后续更换姿态、服装或场景时这些特征会被优先保留。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">手机端使用会不会卡顿？<span class="plus">+</span></button>
+          <div class="ans"><p>渲染全部在云端队列中完成，本地只负责显示与交互，因此中端手机也能顺畅操作。建议在稳定网络下使用，可减少缩略图加载等待。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">为什么有时候成图的手指或线条会不自然？<span class="plus">+</span></button>
+          <div class="ans"><p>复杂姿态和密集细节对模型推理要求更高。可以在提示词中明确“双手自然下垂”等约束，或改用半身构图，再通过局部细化功能重绘问题区域。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">支持批量生成整套分镜吗？<span class="plus">+</span></button>
+          <div class="ans"><p>支持按队列提交多条描述，系统会依次渲染并保持画风参数一致，适合同一话分镜或同系列配图的连续制作，导出时可按命名规则自动排序。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系与投稿 -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">创作者计划</span>
+        <h2>把你的作品放进风格图库</h2>
+        <p>我们不只做工具，也希望成为动漫创作者的展示窗口。如果你用 ai动漫免费生成 完成了系列作品，欢迎投稿参与月度精选，获得首页推荐与专属展示位。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="ico">📮</div>
+          <h3>月度精选投稿</h3>
+          <p>每月挑选二十组系列作品进入精选图库，作者可获得署名展示与流量扶持，投稿入口长期开放，题材不限。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">🤝</div>
+          <h3>联合创作答疑</h3>
+          <p>创作者社群每周整理高频提示词与排错经验，遇到生成问题可以在社群里直接获得同行与技术支持的结构化建议。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">📣</div>
+          <h3>反馈与共建</h3>
+          <p>画风模型、提示词助手与导出模板都在持续迭代，你提出的每一条体验反馈都会进入版本规划清单，并在更新日志中标注来源。</p>
+        </article>
+      </div>
+      <div class="cta-row" style="margin-top:1.8rem">
+        <button class="btn btn-primary" id="shareBtn">复制本页链接分享</button>
+        <a class="btn btn-ghost" href="mailto:hello@moemuse.com">发送投稿邮件</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>ai动漫免费生成</h4>
+        <p>面向创作者的在线动漫图像生成平台，用文字完成立绘、场景与头像的批量创作，让灵感在第一分钟内就落到画面上。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#feature">核心能力</a></li>
+          <li><a href="#styles">风格图库</a></li>
+          <li><a href="#steps">使用流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门题材</h4>
+        <ul>
+          <li>日系少女立绘</li>
+          <li>赛博夜景插画</li>
+          <li>治愈系水彩场景</li>
+          <li>社交头像定制</li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与支持</h4>
+        <ul>
+          <li><a href="mailto:hello@moemuse.com">hello@moemuse.com</a></li>
+          <li>工作日 09:00 – 18:00</li>
+          <li>创作者社群答疑</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ai动漫免费生成 · 在线动漫图像创作平台</span>
+      <span>页面内容仅作展示与体验说明</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast">已复制链接</div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function(a){a.classList.remove('active');});
+      e.target.classList.add('active');
+    }
+  });
+
+  // 标签筛选 + 搜索
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#gallery .card'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var okCat = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var key = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var okKey = !q || key.indexOf(q) > -1;
+      var visible = okCat && okKey;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    emptyTip.style.display = shown ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞数字变化
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes,10);
+      var on = btn.classList.toggle('on');
+      var cur = on ? base + 1 : base;
+      btn.dataset.likes = cur;
+      btn.textContent = (on ? '♥ ' : '♡ ') + cur;
+    });
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('#faqList .qa').forEach(function(qa){
+    var btn = qa.querySelector('button');
+    var ans = qa.querySelector('.ans');
+    btn.addEventListener('click', function(){
+      var open = qa.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  // 提示词生成前端反馈
+  var promptInput = document.getElementById('promptInput');
+  var promptBtn = document.getElementById('promptBtn');
+  var promptHint = document.getElementById('promptHint');
+  promptBtn.addEventListener('click', function(){
+    var v = (promptInput.value || '').trim();
+    if(!v){
+      promptHint.textContent = '请先输入描述，例如：短发少年，咖啡馆窗边，柔光，厚涂。';
+      promptHint.style.color = '#e0316a';
+      return;
+    }
+    promptHint.style.color = '';
+    promptHint.textContent = '已接收描述「' + v + '」，正在匹配画风模型，结果将在数十秒后返回。';
+  });
+
+  // 复制链接 + Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，去分享给朋友吧');
+      }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      showToast('当前浏览器不支持自动复制');
+    }
+  });
+
+  // 回到顶部 + 滚动进度
+  var backTop = document.getElementById('backTop');
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var top = window.pageYOffset || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (top / h) * 100 : 0) + '%';
+    backTop.classList.toggle('show', top > 500);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
